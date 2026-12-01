@@ -352,3 +352,20 @@ def garlic(ctx, cx, cy, s, gt):
         ctx.arc(ex, 0.3, 0.09, 0, 2 * math.pi); ctx.set_source_rgba(1, 0.5, 0.6, 0.5); ctx.fill()
     ctx.restore()
 
+
+# ---------- ajakan kirim (send CTA) ----------
+def send_pill(ctx, text, cy, a=1.0, gt=0.0):
+    """Pil kuning berisi ikon pesawat kertas + teks ajakan kirim ke teman."""
+    if a <= 0: return
+    set_font(ctx, 46)
+    tw = ctx.text_extents(text).x_advance
+    w = tw + 150; h = 92; x = (W - w) / 2; y = cy - h / 2
+    s = 0.85 + 0.15 * ease_back(min(1, a)) + 0.02 * math.sin(gt * 6)
+    ctx.save(); ctx.translate(W / 2, cy); ctx.scale(s, s); ctx.translate(-W / 2, -cy)
+    rounded_rect(ctx, x, y, w, h, h / 2); ctx.set_source_rgba(*hexc(YELLOW, a)); ctx.fill()
+    px, py = x + 62, cy
+    ctx.move_to(px - 30, py + 2); ctx.line_to(px + 32, py - 24); ctx.line_to(px + 10, py + 26); ctx.line_to(px + 2, py + 6); ctx.close_path()
+    ctx.set_source_rgba(*hexc(NAVY1, a)); ctx.fill()
+    ctx.move_to(px + 2, py + 6); ctx.line_to(px + 32, py - 24); ctx.set_line_width(4); ctx.set_source_rgba(*hexc(YELLOW, a)); ctx.stroke()
+    ctx.move_to(x + 110, cy + 16); ctx.set_source_rgba(*hexc(NAVY1, a)); ctx.show_text(text)
+    ctx.restore()

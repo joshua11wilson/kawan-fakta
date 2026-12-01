@@ -50,6 +50,7 @@ def frame(ep, i, t, gt, durs, vods, total):
     L.background(ctx, gt)
     blocks = ep.TEXTS[i]
     starts = [LEAD + f * vods[i] for f, _ in blocks]
+    if i == 0: starts[0] = 0.0  # hook tampil sejak frame pertama
     ep.B2 = starts[1] if len(starts) > 1 else 1e9
     ctx.push_group(); fn(ctx, t, gt)
     for k, (f, lines) in enumerate(blocks):
@@ -57,8 +58,15 @@ def frame(ep, i, t, gt, durs, vods, total):
         if t < st - 0.05 or t > en: continue
         ctx.push_group()
         size = 66 if max(len(l.replace("*", "")) for l in lines) < 26 else 60
-        L.rich_lines(ctx, lines, 1430, size, t, st - 0.05, per=0.09)
+        t0 = st - 0.05
+        if i == 0 and k == 0:
+            # HOOK: teks pembuka langsung tampil penuh di frame pertama, lebih besar
+            size = 76 if max(len(l.replace("*", "")) for l in lines) < 24 else 68
+            t0 = -5.0
+        L.rich_lines(ctx, lines, 1430, size, t, t0, per=0.09)
         g = ctx.pop_group(); ctx.set_source(g); ctx.paint_with_alpha(1 - L.prog(t, en - 0.15, en))
+    if i == len(ep.SCENES) - 1 and getattr(ep, "SEND_CTA", ""):
+        L.send_pill(ctx, ep.SEND_CTA, 1225, L.prog(t, 0.6, 1.0), gt)
     content = ctx.pop_group()
     a_in = 1.0 if i == 0 else L.prog(t, 0, 0.2)
     a_out = 1.0 if i == len(ep.SCENES) - 1 else 1 - L.prog(t, dur - 0.2, dur)
@@ -134,6 +142,7 @@ def main():
     durs = [round(max(d + 0.55, m) * L.FPS) / L.FPS for d, m in zip(vods, mins)]
     total = sum(durs); print(f"   durasi total {total:.1f} dtk:", [round(d, 2) for d in durs])
     if not 30 <= total <= 50: print("   PERINGATAN: durasi di luar 30–50 detik, ringkas/tambah narasi.")
+    elif total > 36: print("   PERINGATAN: target 30–35 detik (retensi lebih tinggi) — ringkas narasi bila bisa.")
     if "--sheet" in sys.argv:
         contact_sheet(ep, durs, vods, out); print("lembar kontak:", f"{out}/cek.jpg"); return
     print("2/5 render adegan...")

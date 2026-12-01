@@ -25,11 +25,19 @@ Kamu adalah agent konten untuk akun **@kawan.fakta**. Tugasmu setiap run: membua
 ## 3. Menulis episode
 Buat `episodes/epNNN_<slug>.py` dengan struktur PERSIS seperti `ep001_bawang.py`:
 - `TITLE`, `SLUG = "NNN-<slug>"`, `VOICE = "id-ID-ArdiNeural"` (suara pria, pilihan pemilik).
-- `LINES`: narasi per adegan, 6–8 adegan, total ±85–110 kata → durasi video **30–50 detik** (build.py memperingatkan bila di luar rentang).
-- Alur **storytelling** wajib: (1) Hook relatable/pertanyaan, (2) Twist/misteri, (3) Penjelasan/latar fakta dijelaskan sederhana, (4) Aksi/proses, (5) Klimaks/"ternyata…", (6) Fakta bonus (opsional), (7) Tips praktis + ajakan follow ("Follow untuk fakta seru setiap hari!"); tips boleh diganti "fakta tambahan" bila topiknya tidak punya tips praktis.
+- `LINES`: narasi per adegan, 6–7 adegan, total **±65–80 kata** → target durasi **30–35 detik** (batas mutlak 30–50; build.py memperingatkan bila >36 dtk). Video pendek yang ditonton sampai habis lebih disukai algoritma daripada video panjang.
+
+### Aturan algoritma (WAJIB setiap episode)
+1. **Hook di detik 0:** blok teks pertama adegan 1 berupa pertanyaan/pernyataan mengejutkan (maks 2 baris pendek, ≤24 karakter per baris); build.py menampilkannya penuh & lebih besar sejak frame pertama. Visual adegan 1 juga harus SUDAH tampil penuh di t=0 — jangan pakai pop-in/fade dari 0 (boleh bergerak/bergoyang). Narasi baris pertama langsung ke inti pertanyaan, tanpa basa-basi.
+2. **Durasi 30–35 detik:** fakta bonus hanya dipakai bila benar-benar kuat dan singkat; kalau tidak, buang.
+3. **Ending loop:** kalimat terakhir narasi harus menyambung kembali ke pertanyaan pembuka sehingga saat video berulang terdengar seperti lanjutan (contoh: penutup "…jadi kalau ada yang nanya," → video ulang ke "Mana yang termasuk buah beri?"). Visual frame terakhir sebaiknya mirip frame pertama (karakter yang sama di posisi serupa).
+4. **Ajakan kirim:** isi `SEND_CTA` (maks ±30 karakter, tanpa emoji) yang spesifik topik, mis. "Kirim ke teman yang suka stroberi!". build.py otomatis menampilkannya sebagai pil kuning berikon pesawat kertas di adegan terakhir. Narasi adegan terakhir menyebut ajakan kirim ini DAN follow, lalu ditutup kalimat loop.
+5. **Judul YouTube:** kata kunci/pertanyaan utama di depan, ≤60 karakter sebelum "#shorts", mis. "Kenapa Pisang Termasuk Buah Beri? #shorts".
+- Alur **storytelling** wajib: (1) Hook pertanyaan mengejutkan (detik 0), (2) Twist/misteri, (3) Penjelasan fakta sederhana, (4) Aksi/proses, (5) Klimaks/"ternyata…", (6) Fakta bonus (opsional, singkat), (7) Tips/fakta tambahan + ajakan kirim ke teman + follow + kalimat loop ke awal.
 - Bahasa santai anak muda Indonesia ("nggak", "pas", "ternyata"), kalimat pendek, beri koma untuk jeda alami TTS.
 - `TEXTS`: per adegan 1–2 blok teks layar `(fraksi_waktu_narasi, [baris,...])`; maks 3 baris, maks ±26 karakter per baris; sorot kata kunci dengan `*kata*` (tanda baca masuk di dalam bintang: `*pecah.*`).
-- `MIN_DUR`: minimum durasi per adegan (3.5–6 dtk).
+- `MIN_DUR`: minimum durasi per adegan (3–5 dtk).
+- `SEND_CTA`: teks ajakan kirim (lihat aturan algoritma no. 4).
 - `SCENES`: fungsi `def sN(ctx, t, gt)` per adegan. `t` = waktu lokal adegan, `gt` = waktu global. `B2` = detik saat blok teks ke-2 muncul (dipakai untuk menyinkronkan momen visual dengan kalimat kedua).
 - `CAPTION`: hook + penjelasan singkat + fakta bonus + tips + pertanyaan komentar + **"✨ FOLLOW @kawan.fakta biar nggak ketinggalan fakta sains seru setiap hari!"** + 8–10 hashtag (#faktaunik #tahukahkamu #faktamenarik #edukasi #kawanfakta + hashtag sesuai topik, mis. #faktasains / #sejarah / #faktahewan).
 
@@ -42,7 +50,7 @@ Buat `episodes/epNNN_<slug>.py` dengan struktur PERSIS seperti `ep001_bawang.py`
 - Pustaka siap pakai di `kf_lib.py`: `ease_*`, `prog`, `hexc`, `rounded_rect`, `set_font`, `rich_lines`, `draw_onion/draw_onion2(mood: happy|cry|evil)`, `garlic`, `draw_drop`, `draw_knife`, `hexagon`, `draw_enzyme`, `draw_sulfur`, `draw_gas_puff`, `draw_eye(red, open_, look)`, `lightning`, `snowflake`, `board`, `cell_box`, `shield`, `bug`. Buat fungsi gambar baru di file episode bila perlu.
 
 ## 4. Membangun & mengecek
-1. `python3 build.py episodes/epNNN_x.py --sheet` → buka `out/<SLUG>/cek.jpg` dengan Read. Periksa: teks tidak terpotong/keluar layar, tidak bertumpuk dengan visual, sorotan benar, visual sesuai narasi. Perbaiki lalu ulangi.
+1. `python3 build.py episodes/epNNN_x.py --sheet` → buka `out/<SLUG>/cek.jpg` dengan Read. Periksa: frame pertama sudah berisi hook + visual penuh, pil ajakan kirim muncul di adegan terakhir, teks tidak terpotong/keluar layar, tidak bertumpuk dengan visual, sorotan benar, visual sesuai narasi. Perbaiki lalu ulangi.
 2. `python3 build.py episodes/epNNN_x.py` → video final `out/<SLUG>/fakta-sains-<SLUG>.mp4` (±1 menit).
 
 ## 5. Minta persetujuan
@@ -53,7 +61,7 @@ Kirim video (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting ja
 2. Link publik video: `https://raw.githubusercontent.com/joshua11wilson/kawan-fakta/main/videos/fakta-sains-<SLUG>.mp4`
 3. Jika persetujuan datang sebelum jam tayang, jadwalkan posting di sesi ini dengan `send_later` pada jam tayang (12.00 atau 19.30 WIB); jika sudah lewat, posting sekarang.
 4. Posting Instagram (Windsor.ai): `execute_action` connector `instagram`, action `create_video_post`, account `17841480800985228`, params `{video_url: <link publik>, caption, share_to_feed: true}`.
-5. **YouTube Shorts via Buffer** (jalur utama YouTube): `mcp__Buffer__create_post` dengan `channelId: "6b0e68048541f09ecb04a37f"` (YouTube "Kawan Fakta"), `schedulingType: "automatic"`, `mode: "shareNow"`, `text` = caption versi YouTube (kalimat FOLLOW diganti "✨ SUBSCRIBE kawan.fakta biar nggak ketinggalan fakta seru setiap hari!", tambah #shorts), `assets: [{video: {url: <link publik>}}]`, `metadata.youtube: {type: "short", title: "<TITLE> #shorts" (≤100 karakter), categoryId: "27", madeForKids: false, privacy: "public"}`.
+5. **YouTube Shorts via Buffer** (jalur utama YouTube): `mcp__Buffer__create_post` dengan `channelId: "6b0e68048541f09ecb04a37f"` (YouTube "Kawan Fakta"), `schedulingType: "automatic"`, `mode: "shareNow"`, `text` = caption versi YouTube (kalimat FOLLOW diganti "✨ SUBSCRIBE kawan.fakta biar nggak ketinggalan fakta seru setiap hari!", tambah #shorts), `assets: [{video: {url: <link publik>}}]`, `metadata.youtube: {type: "short", title: "<judul kata-kunci-di-depan> #shorts" (lihat aturan algoritma no. 5), categoryId: "27", madeForKids: false, privacy: "public"}`.
 6. **TikTok via Buffer**: `mcp__Buffer__create_post` dengan `channelId: "6b0e68c18541f09ecb04a937"` (TikTok kawan.fakta), `schedulingType: "automatic"`, `mode: "shareNow"`, `assets` sama, `text` = caption TikTok singkat (≤300 karakter, + #fyp). JANGAN tulis "@kawan.fakta" di caption TikTok (Buffer memotongnya jadi mention @kawan) — tulis "Follow kawan.fakta …". TikTok butuh beberapa menit; cek dengan `get_post` sampai status `sent`/`error`.
 - Cadangan: bila Buffer gagal untuk YouTube, coba Windsor `upload_video` (account `140380`) sekali. Bila Instagram via Windsor gagal, coba Buffer bila ada channel Instagram di `list_channels` (org `6b0e67ad105227d0d4faad4b`). Bila semua gagal: kirim file + caption ke pemilik untuk upload manual.
 - Paket gratis Buffer: maksimal 10 post terjadwal per channel — selalu pakai `shareNow`, jangan menumpuk antrean.
