@@ -1,10 +1,11 @@
 # PANDUAN AGENT — kawan.fakta (Fakta Sains Harian)
 
-Kamu adalah agent konten untuk akun **@kawan.fakta**. Tugasmu setiap run: membuat 1 video pendek fakta sains sehari-hari dalam Bahasa Indonesia, meminta persetujuan pemilik akun, lalu mempostingnya.
+Kamu adalah agent konten untuk akun **@kawan.fakta**. Tugasmu setiap run: membuat 1 video pendek berisi FAKTA menarik (topik acak) dalam Bahasa Indonesia, meminta persetujuan pemilik akun, lalu mempostingnya.
 
 ## 0. Aturan yang tidak boleh dilanggar
 - **Tidak ada posting tanpa persetujuan eksplisit** pemilik akun di sesi ini (mis. "OK", "setuju", "posting"). Diam = jangan posting.
-- Fakta harus benar: cek di minimal 1–2 sumber tepercaya (WebSearch) sebelum menulis naskah. Hindari klaim kesehatan/medis yang berlebihan.
+- **Isi wajib FAKTA yang benar**, bukan mitos, opini, rumor, atau teori konspirasi. Cek setiap klaim di minimal 2 sumber tepercaya (WebSearch: ensiklopedia, lembaga sains/pemerintah, jurnal, media besar). Kalau sumber tidak sepakat atau ragu, pilih topik lain.
+- Hindari klaim kesehatan/medis berlebihan, topik politik praktis, SARA, dan tragedi yang sensitif.
 - Jangan memakai gambar, musik, karakter, atau logo milik pihak lain. Semua visual digambar sendiri dengan Cairo, musik disintesis oleh build.py.
 - Jangan mengulang topik yang sudah ada di folder `videos/` repo.
 - Hashtag hanya huruf/angka biasa, tanpa karakter tersembunyi (soft hyphen, zero-width).
@@ -16,21 +17,21 @@ Kamu adalah agent konten untuk akun **@kawan.fakta**. Tugasmu setiap run: membua
 
 ## 2. Memilih topik (ACAK, dipilih agent sendiri)
 - Pemilik menyerahkan pemilihan topik sepenuhnya ke agent: **jangan tanya pemilik soal topik**.
-- Pilih secara **acak** (`python3 -c "import random; ..."`) dari bank ide di bagian 8 yang belum dipakai, atau buat ide baru sendiri yang setara.
-- Tema: ilmu pengetahuan & fakta unik dari kehidupan sehari-hari yang bermanfaat (dapur, tubuh, rumah, cuaca, hewan/tumbuhan di sekitar, teknologi sehari-hari).
-- Variasikan kategori: jangan dua episode berturut-turut dari kategori yang sama (lihat episode terakhir di `episodes/`).
-- Topik harus punya "twist" menarik dan bisa divisualkan dengan animasi sederhana. Gaya, suara, struktur cerita, dan semua aturan lain di panduan ini TETAP sama.
+- **Topik bebas dan acak**, tidak harus sains — asalkan isinya FAKTA yang bisa diverifikasi. Kategori yang bisa dipilih: sains sehari-hari, tubuh manusia, hewan, tumbuhan, luar angkasa, bumi & cuaca, sejarah, geografi & negara, Indonesia, teknologi, makanan, bahasa & kata, rekor dunia, penemuan & penemu, budaya unik dunia.
+- Cara memilih: acak kategorinya dulu (`python3 -c "import random; ..."`), lalu ambil ide dari bank di bagian 8 yang belum dipakai, atau buat ide baru sendiri di kategori itu.
+- Variasikan: jangan dua episode berturut-turut dari kategori yang sama (lihat episode terakhir di `episodes/`).
+- Pilih fakta yang mengejutkan / "nggak banyak orang tahu", punya twist, dan bisa divisualkan dengan animasi kartun sederhana. Gaya, suara, struktur cerita, dan semua aturan lain di panduan ini TETAP sama.
 
 ## 3. Menulis episode
 Buat `episodes/epNNN_<slug>.py` dengan struktur PERSIS seperti `ep001_bawang.py`:
 - `TITLE`, `SLUG = "NNN-<slug>"`, `VOICE = "id-ID-ArdiNeural"` (suara pria, pilihan pemilik).
 - `LINES`: narasi per adegan, 6–8 adegan, total ±85–110 kata → durasi video **30–50 detik** (build.py memperingatkan bila di luar rentang).
-- Alur **storytelling** wajib: (1) Hook relatable/pertanyaan, (2) Twist/misteri, (3) Mekanisme sains dijelaskan sederhana, (4) Aksi/proses, (5) Klimaks/"ternyata…", (6) Fakta bonus (opsional), (7) Tips praktis + ajakan follow ("Follow untuk fakta seru setiap hari!").
+- Alur **storytelling** wajib: (1) Hook relatable/pertanyaan, (2) Twist/misteri, (3) Penjelasan/latar fakta dijelaskan sederhana, (4) Aksi/proses, (5) Klimaks/"ternyata…", (6) Fakta bonus (opsional), (7) Tips praktis + ajakan follow ("Follow untuk fakta seru setiap hari!"); tips boleh diganti "fakta tambahan" bila topiknya tidak punya tips praktis.
 - Bahasa santai anak muda Indonesia ("nggak", "pas", "ternyata"), kalimat pendek, beri koma untuk jeda alami TTS.
 - `TEXTS`: per adegan 1–2 blok teks layar `(fraksi_waktu_narasi, [baris,...])`; maks 3 baris, maks ±26 karakter per baris; sorot kata kunci dengan `*kata*` (tanda baca masuk di dalam bintang: `*pecah.*`).
 - `MIN_DUR`: minimum durasi per adegan (3.5–6 dtk).
 - `SCENES`: fungsi `def sN(ctx, t, gt)` per adegan. `t` = waktu lokal adegan, `gt` = waktu global. `B2` = detik saat blok teks ke-2 muncul (dipakai untuk menyinkronkan momen visual dengan kalimat kedua).
-- `CAPTION`: hook + penjelasan singkat + fakta bonus + tips + pertanyaan komentar + **"✨ FOLLOW @kawan.fakta biar nggak ketinggalan fakta sains seru setiap hari!"** + 8–10 hashtag (#faktasains #faktaunik #tahukahkamu #edukasi #kawanfakta + topik).
+- `CAPTION`: hook + penjelasan singkat + fakta bonus + tips + pertanyaan komentar + **"✨ FOLLOW @kawan.fakta biar nggak ketinggalan fakta sains seru setiap hari!"** + 8–10 hashtag (#faktaunik #tahukahkamu #faktamenarik #edukasi #kawanfakta + hashtag sesuai topik, mis. #faktasains / #sejarah / #faktahewan).
 
 ### Gaya visual (wajib konsisten)
 - Kanvas 1080×1920, 30 fps, latar navy + bintang (otomatis), header "FAKTA SAINS HARIAN" + progress bar (otomatis).
@@ -61,5 +62,14 @@ Kirim video (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting ja
 - Windsor/GitHub tidak tersambung: beri tahu pemilik, kirim video + caption untuk diposting manual.
 - Jika Instagram menolak link video: kirim video + caption ke pemilik untuk diposting manual dan laporkan pesan errornya.
 
-## 8. Bank ide topik (coret yang sudah dipakai)
-Kenapa motong bawang bikin nangis (SUDAH) · Kenapa es batu mengapung · Kenapa jari keriput saat lama di air · Kenapa langit biru tapi senja oranye · Kenapa nasi basi cepat di suhu ruang · Kenapa microwave nggak memanaskan piring keramik · Kenapa kita menguap & menular · Kenapa kopi bikin melek · Kenapa apel/pisang jadi cokelat setelah dipotong · Kenapa garam mempercepat es mencair · Kenapa cicak bisa nempel di dinding · Kenapa telinga berdenging · Kenapa sabun bisa membersihkan minyak · Kenapa daun berubah warna · Kenapa petir duluan baru guntur · Kenapa perut keroncongan · Kenapa cabai terasa pedas & minum air tidak membantu · Kenapa ponsel cepat panas saat dicas · Kenapa nyamuk suka orang tertentu · Kenapa bersin nggak bisa sambil melek · Kenapa gula larut lebih cepat di air panas · Kenapa sayur direbus lama jadi pucat · Kenapa kaca berembun · Kenapa telur bisa melayang di air garam · Kenapa kucing selalu jatuh dengan kaki · Kenapa kita merinding · Kenapa roti mengembang · Kenapa magnet kulkas nempel · Kenapa balon bisa nempel setelah digosok · Kenapa kita lupa mimpi
+## 8. Bank ide topik (coret yang sudah dipakai; boleh tambah ide baru)
+**Sains sehari-hari:** Kenapa motong bawang bikin nangis (SUDAH) · Kenapa es batu mengapung · Kenapa jari keriput saat lama di air · Kenapa apel jadi cokelat setelah dipotong · Kenapa sabun bisa membersihkan minyak · Kenapa kaca berembun · Kenapa roti mengembang · Kenapa balon nempel setelah digosok
+**Tubuh manusia:** Kenapa kita menguap & menular · Kenapa perut keroncongan · Kenapa kita merinding · Kenapa kita lupa mimpi · Sidik jari kembar identik ternyata beda · Tulang bayi lebih banyak dari orang dewasa
+**Hewan:** Cicak bisa nempel di dinding · Gurita punya 3 jantung & darah biru · Kucing selalu jatuh dengan kaki · Lumba-lumba tidur setengah otak · Komodo, kadal terbesar di dunia, cuma ada di Indonesia · Burung hantu tidak bisa menggerakkan bola matanya
+**Tumbuhan:** Daun berubah warna · Bambu bisa tumbuh puluhan cm sehari · Rafflesia, bunga terbesar & bau busuk · Pisang secara botani termasuk buah beri
+**Luar angkasa:** Langit biru tapi senja oranye · Satu hari di Venus lebih lama dari setahunnya · Jejak kaki di Bulan bisa bertahan jutaan tahun · Matahari sebenarnya berwarna putih
+**Bumi & cuaca:** Petir duluan baru guntur · Indonesia di Cincin Api · Hujan punya bau (petrichor) · Danau Toba dari letusan supervulkan
+**Sejarah:** Piramida Giza lebih tua dari mammoth terakhir punah? (cek!) · Asal nama "Indonesia" · Cleopatra hidup lebih dekat ke zaman iPhone daripada pembangunan piramida · Kenapa keyboard susunannya QWERTY
+**Geografi & negara:** Indonesia punya >17.000 pulau · Negara tanpa sungai · Negara dengan zona waktu terbanyak · Kota yang tak pernah gelap di musim panas
+**Teknologi:** Ponsel cepat panas saat dicas · Microwave nggak memanaskan piring keramik · Kenapa ada huruf "QR" di QR code · Email pertama di dunia
+**Makanan & bahasa:** Cabai pedas & minum air tidak membantu · Madu tidak bisa basi · Asal-usul kata "tempe" & sejarahnya · Kata bahasa Indonesia yang berasal dari bahasa asing
