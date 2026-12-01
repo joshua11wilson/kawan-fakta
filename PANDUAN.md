@@ -53,13 +53,14 @@ Kirim video (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting ja
 2. Link publik video: `https://raw.githubusercontent.com/joshua11wilson/kawan-fakta/main/videos/fakta-sains-<SLUG>.mp4`
 3. Jika persetujuan datang sebelum jam tayang, jadwalkan posting di sesi ini dengan `send_later` pada jam tayang (12.00 atau 19.30 WIB); jika sudah lewat, posting sekarang.
 4. Posting Instagram (Windsor.ai): `execute_action` connector `instagram`, action `create_video_post`, account `17841480800985228`, params `{video_url: <link publik>, caption, share_to_feed: true}`.
-5. YouTube Shorts (hanya bila `get_connectors` menunjukkan akun youtube): `upload_video` dengan video_url yang sama, title `<TITLE> #shorts` (≤100 karakter), description = caption, `made_for_kids: false`, `privacy_status: "public"`.
+5. YouTube Shorts (hanya bila `get_connectors` menunjukkan akun youtube): `upload_video` dengan video_url yang sama, title `<TITLE> #shorts` (≤100 karakter), description = caption (ganti kalimat FOLLOW jadi "✨ SUBSCRIBE kawan.fakta biar nggak ketinggalan fakta seru setiap hari!"), `category_id: "27"` (Education), `made_for_kids: false`, `privacy_status: "public"`.
 6. TikTok: belum otomatis — kirim file + caption ke pemilik untuk diupload manual.
 7. Laporkan hasil (media id / link) ke pemilik.
 
 ## 7. Jika ada masalah
 - TTS gagal (sertifikat): build.py sudah memakai CA proxy `/root/.ccr/ca-bundle.crt`. Jika host diblokir, minta pemilik menambahkan `speech.platform.bing.com` di Settings → Capabilities → Additional allowed domains.
 - Windsor/GitHub tidak tersambung: beri tahu pemilik, kirim video + caption untuk diposting manual.
+- YouTube "rate-limited": tunggu ±1 menit lalu coba SEKALI lagi. Jika masih gagal, jangan diulang terus — kirim video + judul + deskripsi ke pemilik untuk diupload manual ke YouTube Shorts, dan laporkan.
 - Jika Instagram menolak link video: kirim video + caption ke pemilik untuk diposting manual dan laporkan pesan errornya.
 
 ## 8. Bank ide topik (coret yang sudah dipakai; boleh tambah ide baru)
