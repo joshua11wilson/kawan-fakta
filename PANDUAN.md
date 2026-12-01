@@ -14,8 +14,12 @@ Kamu adalah agent konten untuk akun **@kawan.fakta**. Tugasmu setiap run: membua
 2. `pip install --break-system-packages pycairo edge-tts numpy pillow` (ffmpeg dan font Poppins sudah tersedia; cek `fc-list | grep Poppins`).
 3. Isi folder `videos/` dan `episodes/` = daftar topik yang sudah dibuat dan nomor episode terakhir.
 
-## 2. Memilih topik
-Topik: ilmu pengetahuan & fakta unik dari kehidupan sehari-hari yang bermanfaat (dapur, tubuh, rumah, cuaca, hewan/tumbuhan di sekitar, teknologi sehari-hari). Contoh cadangan ada di bagian 8. Pilih yang belum pernah dipakai, punya "twist" menarik, dan bisa divisualkan dengan animasi sederhana.
+## 2. Memilih topik (ACAK, dipilih agent sendiri)
+- Pemilik menyerahkan pemilihan topik sepenuhnya ke agent: **jangan tanya pemilik soal topik**.
+- Pilih secara **acak** (`python3 -c "import random; ..."`) dari bank ide di bagian 8 yang belum dipakai, atau buat ide baru sendiri yang setara.
+- Tema: ilmu pengetahuan & fakta unik dari kehidupan sehari-hari yang bermanfaat (dapur, tubuh, rumah, cuaca, hewan/tumbuhan di sekitar, teknologi sehari-hari).
+- Variasikan kategori: jangan dua episode berturut-turut dari kategori yang sama (lihat episode terakhir di `episodes/`).
+- Topik harus punya "twist" menarik dan bisa divisualkan dengan animasi sederhana. Gaya, suara, struktur cerita, dan semua aturan lain di panduan ini TETAP sama.
 
 ## 3. Menulis episode
 Buat `episodes/epNNN_<slug>.py` dengan struktur PERSIS seperti `ep001_bawang.py`:
