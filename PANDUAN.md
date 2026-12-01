@@ -54,7 +54,7 @@ Kirim video (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting ja
 3. Jika persetujuan datang sebelum jam tayang, jadwalkan posting di sesi ini dengan `send_later` pada jam tayang (12.00 atau 19.30 WIB); jika sudah lewat, posting sekarang.
 4. Posting Instagram (Windsor.ai): `execute_action` connector `instagram`, action `create_video_post`, account `17841480800985228`, params `{video_url: <link publik>, caption, share_to_feed: true}`.
 5. YouTube Shorts (hanya bila `get_connectors` menunjukkan akun youtube): `upload_video` dengan video_url yang sama, title `<TITLE> #shorts` (≤100 karakter), description = caption (ganti kalimat FOLLOW jadi "✨ SUBSCRIBE kawan.fakta biar nggak ketinggalan fakta seru setiap hari!"), `category_id: "27"` (Education), `made_for_kids: false`, `privacy_status: "public"`.
-6. TikTok: belum otomatis — kirim file + caption ke pemilik untuk diupload manual.
+6. TikTok: belum otomatis — izin posting sudah ada, tapi TikTok menolak link GitHub (domain harus diverifikasi untuk aplikasi TikTok milik Windsor). Kirim file + caption TikTok (singkat, + #fyp) ke pemilik untuk diupload manual.
 7. Laporkan hasil (media id / link) ke pemilik.
 
 ## 7. Jika ada masalah
