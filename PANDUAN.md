@@ -67,7 +67,7 @@ Kirim video (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting ja
 **Sains sehari-hari:** Kenapa motong bawang bikin nangis (SUDAH) · Kenapa es batu mengapung · Kenapa jari keriput saat lama di air · Kenapa apel jadi cokelat setelah dipotong · Kenapa sabun bisa membersihkan minyak · Kenapa kaca berembun · Kenapa roti mengembang · Kenapa balon nempel setelah digosok
 **Tubuh manusia:** Kenapa kita menguap & menular · Kenapa perut keroncongan · Kenapa kita merinding · Kenapa kita lupa mimpi · Sidik jari kembar identik ternyata beda · Tulang bayi lebih banyak dari orang dewasa
 **Hewan:** Cicak bisa nempel di dinding · Gurita punya 3 jantung & darah biru · Kucing selalu jatuh dengan kaki · Lumba-lumba tidur setengah otak · Komodo, kadal terbesar di dunia, cuma ada di Indonesia · Burung hantu tidak bisa menggerakkan bola matanya
-**Tumbuhan:** Daun berubah warna · Bambu bisa tumbuh puluhan cm sehari · Rafflesia, bunga terbesar & bau busuk · Pisang secara botani termasuk buah beri
+**Tumbuhan:** Daun berubah warna · Bambu bisa tumbuh puluhan cm sehari · Rafflesia, bunga terbesar & bau busuk · Pisang secara botani termasuk buah beri (SUDAH)
 **Luar angkasa:** Langit biru tapi senja oranye · Satu hari di Venus lebih lama dari setahunnya · Jejak kaki di Bulan bisa bertahan jutaan tahun · Matahari sebenarnya berwarna putih
 **Bumi & cuaca:** Petir duluan baru guntur · Indonesia di Cincin Api · Hujan punya bau (petrichor) · Danau Toba dari letusan supervulkan
 **Sejarah:** Mammoth masih hidup saat Piramida Giza dibangun · Asal nama "Indonesia" · Cleopatra hidup lebih dekat ke zaman iPhone daripada pembangunan piramida · Kenapa keyboard susunannya QWERTY
