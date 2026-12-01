@@ -51,16 +51,17 @@ Buat `episodes/epNNN_<slug>.py` dengan struktur PERSIS seperti `ep001_bawang.py`
 
 ## 4. Membangun & mengecek
 1. `python3 build.py episodes/epNNN_x.py --sheet` → buka `out/<SLUG>/cek.jpg` dengan Read. Periksa: frame pertama sudah berisi hook + visual penuh, pil ajakan kirim muncul di adegan terakhir, teks tidak terpotong/keluar layar, tidak bertumpuk dengan visual, sorotan benar, visual sesuai narasi. Perbaiki lalu ulangi.
-2. `python3 build.py episodes/epNNN_x.py` → video final `out/<SLUG>/fakta-sains-<SLUG>.mp4` (±1 menit).
+2. `python3 build.py episodes/epNNN_x.py` → video final `out/<SLUG>/fakta-sains-<SLUG>.mp4` + gambar Story `out/<SLUG>/story-<SLUG>.jpg` (±1 menit).
 
 ## 5. Minta persetujuan
-Kirim video (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting jam <12.00 / 19.30> WIB?"** Pemilik bisa minta revisi → perbaiki dan kirim ulang.
+Kirim video + gambar Story (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting jam <12.00 / 19.30> WIB?"** Pemilik bisa minta revisi → perbaiki dan kirim ulang.
 
 ## 6. Setelah disetujui
-1. Salin video final ke `videos/fakta-sains-<SLUG>.mp4` dan file episode ke `episodes/`, commit (pesan: "Episode <SLUG>"), lalu `git -c push.negotiate=true push origin main`.
+1. Salin video final ke `videos/fakta-sains-<SLUG>.mp4`, gambar Story `out/<SLUG>/story-<SLUG>.jpg` ke `stories/`, dan file episode ke `episodes/`, commit (pesan: "Episode <SLUG>"), lalu `git -c push.negotiate=true push origin main`.
 2. Link publik video: `https://raw.githubusercontent.com/joshua11wilson/kawan-fakta/main/videos/fakta-sains-<SLUG>.mp4`
 3. Jika persetujuan datang sebelum jam tayang, jadwalkan posting di sesi ini dengan `send_later` pada jam tayang (12.00 atau 19.30 WIB); jika sudah lewat, posting sekarang.
 4. Posting Instagram (Windsor.ai): `execute_action` connector `instagram`, action `create_video_post`, account `17841480800985228`, params `{video_url: <link publik>, caption, share_to_feed: true}`.
+   - **Story pengumuman (WAJIB, setelah Reels berhasil tayang):** `execute_action` connector `instagram`, action `create_story`, account `17841480800985228`, params `{image_url: "https://raw.githubusercontent.com/joshua11wilson/kawan-fakta/main/stories/story-<SLUG>.jpg"}`. Gambar dibuat otomatis oleh build.py dari adegan pembuka + label "VIDEO BARU!" + ajakan "Tonton jawabannya di profil!". Periksa gambarnya bersama lembar kontak sebelum minta persetujuan, dan kirim juga ke pemilik saat minta persetujuan.
 5. **YouTube Shorts via Buffer** (jalur utama YouTube): `mcp__Buffer__create_post` dengan `channelId: "6b0e68048541f09ecb04a37f"` (YouTube "Kawan Fakta"), `schedulingType: "automatic"`, `mode: "shareNow"`, `text` = caption versi YouTube (kalimat FOLLOW diganti "✨ SUBSCRIBE kawan.fakta biar nggak ketinggalan fakta seru setiap hari!", tambah #shorts), `assets: [{video: {url: <link publik>}}]`, `metadata.youtube: {type: "short", title: "<judul kata-kunci-di-depan> #shorts" (lihat aturan algoritma no. 5), categoryId: "27", madeForKids: false, privacy: "public"}`.
 6. **TikTok via Buffer**: `mcp__Buffer__create_post` dengan `channelId: "6b0e68c18541f09ecb04a937"` (TikTok kawan.fakta), `schedulingType: "automatic"`, `mode: "shareNow"`, `assets` sama, `text` = caption TikTok singkat (≤300 karakter, + #fyp). JANGAN tulis "@kawan.fakta" di caption TikTok (Buffer memotongnya jadi mention @kawan) — tulis "Follow kawan.fakta …". TikTok butuh beberapa menit; cek dengan `get_post` sampai status `sent`/`error`.
 - Cadangan: bila Buffer gagal untuk YouTube, coba Windsor `upload_video` (account `140380`) sekali. Bila Instagram via Windsor gagal, coba Buffer bila ada channel Instagram di `list_channels` (org `6b0e67ad105227d0d4faad4b`). Bila semua gagal: kirim file + caption ke pemilik untuk upload manual.

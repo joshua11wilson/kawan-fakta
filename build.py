@@ -5,7 +5,7 @@ Hasil di out/<SLUG>/ :  fakta-sains-<SLUG>.mp4, caption.txt, cek.jpg (lembar kon
 
 Langkah: narasi (Edge TTS) -> durasi adegan mengikuti narasi -> render adegan paralel -> musik -> mixing.
 """
-import sys, os, json, subprocess, importlib.util, asyncio, multiprocessing as mp
+import sys, os, json, math, subprocess, importlib.util, asyncio, multiprocessing as mp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -133,6 +133,35 @@ def contact_sheet(ep, durs, vods, out):
     for k, im in enumerate(ims): sheet.paste(im, ((k % cols) * 216, (k // cols) * 384))
     sheet.save(f"{out}/cek.jpg", quality=85); os.remove(f"{out}/_s.png")
 
+def make_story(ep, durs, vods, out):
+    """Gambar Instagram Story 1080x1920 (JPEG) dari adegan pembuka + label VIDEO BARU & ajakan nonton."""
+    import cairo
+    from PIL import Image
+    total = sum(durs); t = durs[0] * 0.9
+    surf = frame(ep, 0, t, t, durs, vods, total)
+    ctx = cairo.Context(surf)
+    # tutup header video (area atas tertutup UI Story) dengan gradasi latar
+    ctx.save(); ctx.rectangle(0, 0, L.W, 285); ctx.clip(); L.background(ctx, t); ctx.restore()
+    # label VIDEO BARU
+    L.set_font(ctx, 58); lbl = "VIDEO BARU!"; e = ctx.text_extents(lbl)
+    w = e.x_advance + 90; x = (L.W - w) / 2
+    ctx.save(); ctx.translate(L.W / 2, 345); ctx.rotate(-0.04); ctx.translate(-L.W / 2, -345)
+    L.rounded_rect(ctx, x, 300, w, 92, 46); ctx.set_source_rgba(*L.hexc(L.PINK)); ctx.fill()
+    ctx.move_to(x + 45, 365); ctx.set_source_rgba(*L.hexc(L.NAVY1)); ctx.show_text(lbl)
+    ctx.restore()
+    # ajakan nonton (di atas area balasan Story)
+    L.set_font(ctx, 44); cta = "Tonton jawabannya di profil!"; e = ctx.text_extents(cta)
+    w = e.x_advance + 150; x = (L.W - w) / 2; y = 1620
+    L.rounded_rect(ctx, x, y, w, 96, 48); ctx.set_source_rgba(*L.hexc(L.YELLOW)); ctx.fill()
+    px, py = x + 62, y + 48  # ikon play
+    ctx.arc(px, py, 26, 0, 2 * math.pi); ctx.set_source_rgba(*L.hexc(L.NAVY1)); ctx.fill()
+    ctx.move_to(px - 8, py - 13); ctx.line_to(px + 14, py); ctx.line_to(px - 8, py + 13); ctx.close_path()
+    ctx.set_source_rgba(*L.hexc(L.YELLOW)); ctx.fill()
+    ctx.move_to(x + 110, y + 63); ctx.set_source_rgba(*L.hexc(L.NAVY1)); ctx.show_text(cta)
+    surf.write_to_png(f"{out}/_story.png")
+    Image.open(f"{out}/_story.png").convert("RGB").save(f"{out}/story-{ep.SLUG}.jpg", quality=90)
+    os.remove(f"{out}/_story.png")
+
 def main():
     ep_path = os.path.abspath(sys.argv[1]); ep = load_ep(ep_path)
     out = os.path.join(HERE, "out", ep.SLUG); os.makedirs(out, exist_ok=True)
@@ -144,7 +173,8 @@ def main():
     if not 30 <= total <= 50: print("   PERINGATAN: durasi di luar 30–50 detik, ringkas/tambah narasi.")
     elif total > 36: print("   PERINGATAN: target 30–35 detik (retensi lebih tinggi) — ringkas narasi bila bisa.")
     if "--sheet" in sys.argv:
-        contact_sheet(ep, durs, vods, out); print("lembar kontak:", f"{out}/cek.jpg"); return
+        contact_sheet(ep, durs, vods, out); make_story(ep, durs, vods, out)
+        print("lembar kontak:", f"{out}/cek.jpg", "| story:", f"{out}/story-{ep.SLUG}.jpg"); return
     print("2/5 render adegan...")
     with mp.Pool(max(1, os.cpu_count() or 1)) as pool:
         pool.map(render_scene, [(ep_path, i, durs, vods, out) for i in range(len(ep.SCENES))])
@@ -164,7 +194,7 @@ def main():
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[a]",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
     open(f"{out}/caption.txt", "w").write(ep.CAPTION)
-    print("5/5 lembar kontak..."); contact_sheet(ep, durs, vods, out)
+    print("5/5 lembar kontak & gambar Story..."); contact_sheet(ep, durs, vods, out); make_story(ep, durs, vods, out)
     print("SELESAI:", final)
 
 if __name__ == "__main__":
