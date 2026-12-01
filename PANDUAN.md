@@ -69,7 +69,7 @@ Kirim video (SendUserFile) + caption + judul, lalu tanya: **"Setuju diposting ja
 **Tumbuhan:** Daun berubah warna · Bambu bisa tumbuh puluhan cm sehari · Rafflesia, bunga terbesar & bau busuk · Pisang secara botani termasuk buah beri
 **Luar angkasa:** Langit biru tapi senja oranye · Satu hari di Venus lebih lama dari setahunnya · Jejak kaki di Bulan bisa bertahan jutaan tahun · Matahari sebenarnya berwarna putih
 **Bumi & cuaca:** Petir duluan baru guntur · Indonesia di Cincin Api · Hujan punya bau (petrichor) · Danau Toba dari letusan supervulkan
-**Sejarah:** Piramida Giza lebih tua dari mammoth terakhir punah? (cek!) · Asal nama "Indonesia" · Cleopatra hidup lebih dekat ke zaman iPhone daripada pembangunan piramida · Kenapa keyboard susunannya QWERTY
+**Sejarah:** Mammoth masih hidup saat Piramida Giza dibangun · Asal nama "Indonesia" · Cleopatra hidup lebih dekat ke zaman iPhone daripada pembangunan piramida · Kenapa keyboard susunannya QWERTY
 **Geografi & negara:** Indonesia punya >17.000 pulau · Negara tanpa sungai · Negara dengan zona waktu terbanyak · Kota yang tak pernah gelap di musim panas
 **Teknologi:** Ponsel cepat panas saat dicas · Microwave nggak memanaskan piring keramik · Kenapa ada huruf "QR" di QR code · Email pertama di dunia
 **Makanan & bahasa:** Cabai pedas & minum air tidak membantu · Madu tidak bisa basi · Asal-usul kata "tempe" & sejarahnya · Kata bahasa Indonesia yang berasal dari bahasa asing
