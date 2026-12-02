@@ -83,5 +83,5 @@ Kirim video + gambar Story (SendUserFile) + judul + caption ke pemilik sebagai i
 **Bumi & cuaca:** Petir duluan baru guntur · Indonesia di Cincin Api · Hujan punya bau (petrichor) · Danau Toba dari letusan supervulkan
 **Sejarah:** Mammoth masih hidup saat Piramida Giza dibangun · Asal nama "Indonesia" · Cleopatra hidup lebih dekat ke zaman iPhone daripada pembangunan piramida · Kenapa keyboard susunannya QWERTY
 **Geografi & negara:** Indonesia punya >17.000 pulau · Negara tanpa sungai · Negara dengan zona waktu terbanyak · Kota yang tak pernah gelap di musim panas
-**Teknologi:** Ponsel cepat panas saat dicas · Microwave nggak memanaskan piring keramik · Kenapa ada huruf "QR" di QR code · Email pertama di dunia
+**Teknologi:** Ponsel cepat panas saat dicas · Microwave nggak memanaskan piring keramik · Kenapa ada huruf "QR" di QR code (SUDAH) · Email pertama di dunia
 **Makanan & bahasa:** Cabai pedas & minum air tidak membantu · Madu tidak bisa basi · Asal-usul kata "tempe" & sejarahnya · Kata bahasa Indonesia yang berasal dari bahasa asing
