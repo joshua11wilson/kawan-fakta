@@ -85,3 +85,15 @@ Kirim video + gambar Story (SendUserFile) + judul + caption ke pemilik sebagai i
 **Geografi & negara:** Indonesia punya >17.000 pulau · Negara tanpa sungai · Negara dengan zona waktu terbanyak · Kota yang tak pernah gelap di musim panas
 **Teknologi:** Ponsel cepat panas saat dicas · Microwave nggak memanaskan piring keramik · Kenapa ada huruf "QR" di QR code (SUDAH) · Email pertama di dunia
 **Makanan & bahasa:** Cabai pedas & minum air tidak membantu · Madu tidak bisa basi · Asal-usul kata "tempe" & sejarahnya · Kata bahasa Indonesia yang berasal dari bahasa asing
+
+## 9. Post gambar FUN FACT harian (Instagram feed, tayang 15.00 WIB)
+Permintaan pemilik (2 Des 2026): setiap hari pukul 15.00 WIB posting 1 gambar fun fact di Instagram (feed, bukan Reels/Story), topiknya sesuai video hari itu. Berlaku aturan bagian 0 (fakta wajib benar, cek minimal 2 sumber, posting otomatis tanpa menunggu persetujuan; bila ragu → jangan posting).
+1. **Pilih episode:** episode terbaru di `episodes/` (biasanya episode siang 12.00 hari ini) yang slug-nya BELUM tercatat di `funfacts/POSTED.md`. Bila semua sudah tercatat, jangan posting — kirim notifikasi ke pemilik.
+2. **Pilih fun fact:** SATU fakta tambahan yang masih satu topik dengan episode itu tapi TIDAK disebut di narasi video (boleh mirip fakta bonus di caption, tapi lebih baik yang baru). Singkat, mengejutkan, cek di minimal 2 sumber tepercaya. Hindari angka yang diperdebatkan.
+3. **Tulis `funfacts/<SLUG>.json`** (lihat format di kepala `funfact.py`): `episode`, `scene` + `t` (adegan yang ilustrasinya paling cocok), `lines` (maks 4 baris, ±24 karakter/baris, sorot kata kunci `*kata*`), `caption`, `sources`. Bila file sudah ada (disiapkan run sebelumnya), periksa ulang isinya dan pakai.
+   - Caption: "FUN FACT: …" + penjelasan 2–3 kalimat + ajakan nonton Reels hari ini + pertanyaan komentar + "✨ FOLLOW @kawan.fakta biar nggak ketinggalan fakta seru setiap hari!" + 8–10 hashtag (wajib #funfact #kawanfakta #faktaunik #tahukahkamu + hashtag topik).
+4. **Render:** `python3 funfact.py funfacts/<SLUG>.json` → `funfacts/funfact-<SLUG>.jpg` (1080×1350, 4:5). Buka dengan Read dan periksa: teks tidak terpotong/bertumpuk, ilustrasi jelas & sesuai, label FUN FACT dan footer terlihat.
+5. **Push** json + jpg (commit "Fun fact <SLUG>"), cek link publik `https://raw.githubusercontent.com/joshua11wilson/kawan-fakta/main/funfacts/funfact-<SLUG>.jpg` mengembalikan 200.
+6. **Kirim pratinjau** gambar + caption ke pemilik (SendUserFile + SendUserMessage) tanpa menunggu balasan.
+7. **Posting pukul 15.00 WIB** (jadwalkan dengan `send_later` di sesi ini; bila sudah lewat, posting segera): `execute_action` connector `instagram`, action `create_image_post`, account `17841480800985228`, params `{image_url: <link publik>, caption, alt_text: <teks fakta tanpa tanda bintang>}`. Cadangan: Buffer channel Instagram bila ada di `list_channels`; bila semua gagal kirim gambar + caption ke pemilik untuk diposting manual.
+8. Setelah berhasil, tambahkan baris `- <SLUG> | <tanggal> | media id <id>` ke `funfacts/POSTED.md`, commit & push, lalu laporkan hasil ke pemilik (PushNotification).
