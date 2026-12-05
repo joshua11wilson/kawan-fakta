@@ -3,6 +3,7 @@
 Kamu adalah agent konten untuk akun **@kawan.fakta**. Tugasmu setiap run: membuat 1 video pendek berisi FAKTA menarik (topik acak) dalam Bahasa Indonesia, lalu mempostingnya otomatis di jam tayang.
 
 ## 0. Aturan yang tidak boleh dilanggar
+- **TIDAK ADA upload ke Instagram** dalam bentuk apa pun — Reels, Story, maupun gambar feed (keputusan pemilik akun, 5 Des 2026). Platform tujuan hanya **YouTube Shorts dan TikTok** (lewat Buffer).
 - **Posting otomatis tanpa menunggu persetujuan** (keputusan pemilik akun, 1 Des 2026). Karena tidak ada pengecekan manusia, agent WAJIB lebih ketat: fakta dicek di minimal 2 sumber, lembar kontak & gambar Story diperiksa teliti, dan bila ragu soal kebenaran fakta atau kualitas video → JANGAN posting, ganti topik/perbaiki dulu.
 - **Isi wajib FAKTA yang benar**, bukan mitos, opini, rumor, atau teori konspirasi. Cek setiap klaim di minimal 2 sumber tepercaya (WebSearch: ensiklopedia, lembaga sains/pemerintah, jurnal, media besar). Kalau sumber tidak sepakat atau ragu, pilih topik lain.
 - Hindari klaim kesehatan/medis berlebihan, topik politik praktis, SARA, dan tragedi yang sensitif.
@@ -51,28 +52,25 @@ Buat `episodes/epNNN_<slug>.py` dengan struktur PERSIS seperti `ep001_bawang.py`
 
 ## 4. Membangun & mengecek
 1. `python3 build.py episodes/epNNN_x.py --sheet` → buka `out/<SLUG>/cek.jpg` dengan Read. Periksa: frame pertama sudah berisi hook + visual penuh, pil ajakan kirim muncul di adegan terakhir, teks tidak terpotong/keluar layar, tidak bertumpuk dengan visual, sorotan benar, visual sesuai narasi. Perbaiki lalu ulangi.
-2. `python3 build.py episodes/epNNN_x.py` → video final `out/<SLUG>/fakta-sains-<SLUG>.mp4` + gambar Story `out/<SLUG>/story-<SLUG>.jpg` (±1 menit).
+2. `python3 build.py episodes/epNNN_x.py` → video final `out/<SLUG>/fakta-sains-<SLUG>.mp4` (±1 menit). build.py juga membuat `story-<SLUG>.jpg`; abaikan saja (tidak dipakai sejak Instagram dihentikan).
 
 ## 5. Kirim pratinjau (tanpa menunggu persetujuan)
-Kirim video + gambar Story (SendUserFile) + judul + caption ke pemilik sebagai info, dengan keterangan jam tayangnya. JANGAN menunggu balasan — lanjut ke bagian 6. Jika pemilik membalas minta revisi/batal sebelum jam tayang, ikuti permintaannya (hapus send_later yang sudah dijadwalkan bila perlu).
+Kirim video (SendUserFile) + judul + caption YouTube & TikTok ke pemilik sebagai info, dengan keterangan jam tayangnya. JANGAN menunggu balasan — lanjut ke bagian 6. Jika pemilik membalas minta revisi/batal sebelum jam tayang, ikuti permintaannya (hapus send_later yang sudah dijadwalkan bila perlu).
 
 ## 6. Upload & posting
-1. Salin video final ke `videos/fakta-sains-<SLUG>.mp4`, gambar Story `out/<SLUG>/story-<SLUG>.jpg` ke `stories/`, dan file episode ke `episodes/`, commit (pesan: "Episode <SLUG>"), lalu `git -c push.negotiate=true push origin main`.
+1. Salin video final ke `videos/fakta-sains-<SLUG>.mp4` dan file episode ke `episodes/`, commit (pesan: "Episode <SLUG>"), lalu `git -c push.negotiate=true push origin main`.
 2. Link publik video: `https://raw.githubusercontent.com/joshua11wilson/kawan-fakta/main/videos/fakta-sains-<SLUG>.mp4`
-3. Posting tepat di jam tayang: jadwalkan di sesi ini dengan `send_later` pada jam tayang (12.00 atau 19.30 WIB) berisi instruksi menjalankan langkah 4–7; bila jam tayang sudah lewat, posting sekarang.
-4. Posting Instagram (Windsor.ai): `execute_action` connector `instagram`, action `create_video_post`, account `17841480800985228`, params `{video_url: <link publik>, caption, share_to_feed: true}`.
-   - **Story pengumuman (WAJIB, setelah Reels berhasil tayang):** `execute_action` connector `instagram`, action `create_story`, account `17841480800985228`, params `{image_url: "https://raw.githubusercontent.com/joshua11wilson/kawan-fakta/main/stories/story-<SLUG>.jpg"}`. Gambar dibuat otomatis oleh build.py dari adegan pembuka + label "VIDEO BARU!" + ajakan "Tonton jawabannya di profil!". Periksa gambarnya bersama lembar kontak sebelum posting, dan sertakan di pratinjau ke pemilik.
-5. **YouTube Shorts via Buffer** (jalur utama YouTube): `mcp__Buffer__create_post` dengan `channelId: "6b0e68048541f09ecb04a37f"` (YouTube "Kawan Fakta"), `schedulingType: "automatic"`, `mode: "shareNow"`, `text` = caption versi YouTube (kalimat FOLLOW diganti "✨ SUBSCRIBE kawan.fakta biar nggak ketinggalan fakta seru setiap hari!", tambah #shorts), `assets: [{video: {url: <link publik>}}]`, `metadata.youtube: {type: "short", title: "<judul kata-kunci-di-depan> #shorts" (lihat aturan algoritma no. 5), categoryId: "27", madeForKids: false, privacy: "public"}`.
-6. **TikTok via Buffer**: `mcp__Buffer__create_post` dengan `channelId: "6b0e68c18541f09ecb04a937"` (TikTok kawan.fakta), `schedulingType: "automatic"`, `mode: "shareNow"`, `assets` sama, `text` = caption TikTok singkat (≤300 karakter, + #fyp). JANGAN tulis "@kawan.fakta" di caption TikTok (Buffer memotongnya jadi mention @kawan) — tulis "Follow kawan.fakta …". TikTok butuh beberapa menit; cek dengan `get_post` sampai status `sent`/`error`.
-- Cadangan: bila Buffer gagal untuk YouTube, coba Windsor `upload_video` (account `140380`) sekali. Bila Instagram via Windsor gagal, coba Buffer bila ada channel Instagram di `list_channels` (org `6b0e67ad105227d0d4faad4b`). Bila semua gagal: kirim file + caption ke pemilik untuk upload manual.
+3. Posting tepat di jam tayang: jadwalkan di sesi ini dengan `send_later` pada jam tayang (12.00 atau 19.30 WIB) berisi instruksi menjalankan langkah 4–6; bila jam tayang sudah lewat, posting sekarang.
+4. **YouTube Shorts via Buffer** (jalur utama YouTube): `mcp__Buffer__create_post` dengan `channelId: "6b0e68048541f09ecb04a37f"` (YouTube "Kawan Fakta"), `schedulingType: "automatic"`, `mode: "shareNow"`, `text` = caption versi YouTube (kalimat FOLLOW diganti "✨ SUBSCRIBE kawan.fakta biar nggak ketinggalan fakta seru setiap hari!", tambah #shorts), `assets: [{video: {url: <link publik>}}]`, `metadata.youtube: {type: "short", title: "<judul kata-kunci-di-depan> #shorts" (lihat aturan algoritma no. 5), categoryId: "27", madeForKids: false, privacy: "public"}`.
+5. **TikTok via Buffer**: `mcp__Buffer__create_post` dengan `channelId: "6b0e68c18541f09ecb04a937"` (TikTok kawan.fakta), `schedulingType: "automatic"`, `mode: "shareNow"`, `assets` sama, `text` = caption TikTok singkat (≤300 karakter, + #fyp). JANGAN tulis "@kawan.fakta" di caption TikTok (Buffer memotongnya jadi mention @kawan) — tulis "Follow kawan.fakta …". TikTok butuh beberapa menit; cek dengan `get_post` sampai status `sent`/`error`.
+- Cadangan: bila Buffer gagal untuk YouTube, coba Windsor `upload_video` (account `140380`) sekali bila Windsor tersambung. Bila semua gagal: kirim file + caption ke pemilik untuk upload manual. Buffer org: `6b0e67ad105227d0d4faad4b`.
 - Paket gratis Buffer: maksimal 10 post terjadwal per channel — selalu pakai `shareNow`, jangan menumpuk antrean.
-7. Laporkan hasil (media id / link) ke pemilik.
+6. Laporkan hasil (link YouTube & TikTok) ke pemilik.
 
 ## 7. Jika ada masalah
 - TTS gagal (sertifikat): build.py sudah memakai CA proxy `/root/.ccr/ca-bundle.crt`. Jika host diblokir, minta pemilik menambahkan `speech.platform.bing.com` di Settings → Capabilities → Additional allowed domains.
-- Windsor/GitHub tidak tersambung: beri tahu pemilik, kirim video + caption untuk diposting manual.
+- Buffer/GitHub tidak tersambung: beri tahu pemilik, kirim video + caption untuk diposting manual.
 - YouTube "rate-limited": tunggu ±1 menit lalu coba SEKALI lagi. Jika masih gagal, jangan diulang terus — kirim video + judul + deskripsi ke pemilik untuk diupload manual ke YouTube Shorts, dan laporkan.
-- Jika Instagram menolak link video: kirim video + caption ke pemilik untuk diposting manual dan laporkan pesan errornya.
 
 ## 8. Bank ide topik (coret yang sudah dipakai; boleh tambah ide baru)
 **Sains sehari-hari:** Kenapa motong bawang bikin nangis (SUDAH) · Kenapa es batu mengapung · Kenapa jari keriput saat lama di air · Kenapa apel jadi cokelat setelah dipotong · Kenapa sabun bisa membersihkan minyak · Kenapa kaca berembun · Kenapa roti mengembang · Kenapa balon nempel setelah digosok
@@ -86,7 +84,9 @@ Kirim video + gambar Story (SendUserFile) + judul + caption ke pemilik sebagai i
 **Teknologi:** Ponsel cepat panas saat dicas · Microwave nggak memanaskan piring keramik · Kenapa ada huruf "QR" di QR code (SUDAH) · Email pertama di dunia
 **Makanan & bahasa:** Cabai pedas & minum air tidak membantu · Madu tidak bisa basi · Asal-usul kata "tempe" & sejarahnya · Kata bahasa Indonesia yang berasal dari bahasa asing
 
-## 9. Post gambar FUN FACT harian (Instagram feed, tayang 15.00 WIB)
+## 9. [NONAKTIF sejak 5 Des 2026] Post gambar FUN FACT harian (Instagram feed)
+**Bagian ini TIDAK dijalankan lagi** karena pemilik menghentikan semua upload ke Instagram. Disimpan hanya sebagai arsip.
+
 Permintaan pemilik (2 Des 2026): setiap hari pukul 15.00 WIB posting 1 gambar fun fact di Instagram (feed, bukan Reels/Story), topiknya sesuai video hari itu. Berlaku aturan bagian 0 (fakta wajib benar, cek minimal 2 sumber, posting otomatis tanpa menunggu persetujuan; bila ragu → jangan posting).
 1. **Pilih episode:** episode terbaru di `episodes/` (biasanya episode siang 12.00 hari ini) yang slug-nya BELUM tercatat di `funfacts/POSTED.md`. Bila semua sudah tercatat, jangan posting — kirim notifikasi ke pemilik.
 2. **Pilih fun fact (acak, satu topik, WAJIB beda dari Reels):** kumpulkan 3–5 kandidat fakta yang masih satu topik dengan episode itu, buang semua yang sudah muncul di Reels — narasi `LINES`, teks layar `TEXTS`, maupun `CAPTION` episode — lalu pilih satu secara acak (`python3 -c "import random; ..."`). Fakta harus singkat, mengejutkan, dan dicek di minimal 2 sumber tepercaya; hindari angka yang diperdebatkan.
